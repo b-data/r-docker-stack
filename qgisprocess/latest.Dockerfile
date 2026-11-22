@@ -230,26 +230,26 @@ RUN apt-get update \
     ## Qt: Support running on headless computer
 ENV QT_QPA_PLATFORM=offscreen
 
-RUN mkdir -p ${HOME}/.local/share/QGIS/QGIS4/profiles/default/python/plugins \
-  && cd ${HOME}/.local/share/QGIS/QGIS4/profiles/default/python/plugins \
+RUN mkdir -p ${HOME}/.local/share/QGIS/QGIS${QGIS_VERSION%%.*}/profiles/default/python/plugins \
+  && cd ${HOME}/.local/share/QGIS/QGIS${QGIS_VERSION%%.*}/profiles/default/python/plugins \
   && qgis-plugin-manager init \
   && qgis-plugin-manager update \
   ## QGIS: Enable plugins
   && qgis_process plugins enable grassprovider \
   ## QGIS: Add custom environment variable
-  && mkdir -p ${HOME}/.local/share/QGIS/QGIS4/profiles/default/QGIS \
-  && qgis4Ini="${HOME}/.local/share/QGIS/QGIS4/profiles/default/QGIS/QGIS4.ini" \
-  && echo "\n[qgis]" >> ${qgis4Ini} \
+  && mkdir -p ${HOME}/.local/share/QGIS/QGIS${QGIS_VERSION%%.*}/profiles/default/QGIS \
+  && qgisIni="${HOME}/.local/share/QGIS/QGIS${QGIS_VERSION%%.*}/profiles/default/QGIS/QGIS${QGIS_VERSION%%.*}.ini" \
+  && echo "\n[qgis]" >> ${qgisIni} \
   && echo 'customEnvVars="append|PYTHONPATH=:/usr/lib/python3/dist-packages"' >> \
-    ${qgis4Ini} \
-  && echo "customEnvVarsUse=true\n" >> ${qgis4Ini} \
+    ${qgisIni} \
+  && echo "customEnvVarsUse=true\n" >> ${qgisIni} \
   && if [ "$(uname -m)" = "x86_64" ]; then \
-    ## QGIS: Set OTB application folder and OTB folder
     if [ -n "${OTB_VERSION}" ]; then \
-      echo "\n[Processing]" >> ${qgis4Ini}; \
+      ## QGIS: Set OTB application folder and OTB folder
+      echo "\n[Processing]" >> ${qgisIni}; \
       echo "Configuration\OTB_APP_FOLDER=/usr/local/lib/otb/applications" >> \
-        ${qgis4Ini}; \
-      echo "Configuration\OTB_FOLDER=/usr/local\n" >> ${qgis4Ini}; \
+        ${qgisIni}; \
+      echo "Configuration\OTB_FOLDER=/usr/local\n" >> ${qgisIni}; \
     fi; \
   fi \
   && rm -rf .cache_qgis_plugin_manager \
