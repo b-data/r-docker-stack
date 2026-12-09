@@ -66,7 +66,7 @@ docker build \
   --build-arg BASE_IMAGE=ubuntu \
   --build-arg BASE_IMAGE_TAG=26.04 \
   --build-arg CUDA_IMAGE=nvidia/cuda \
-  --build-arg CUDA_VERSION=13.4.3 \
+  --build-arg CUDA_VERSION=13.5.0 \
   --build-arg CUDA_IMAGE_SUBTAG=runtime-ubuntu26.04 \
   --build-arg R_VERSION=4.6.2 \
   --build-arg PYTHON_VERSION=3.14.10 \
@@ -79,10 +79,8 @@ docker build \
 ```bash
 docker build \
   --build-arg BUILD_ON_IMAGE=cuda/r/ver \
-  --build-arg CUDNN_VERSION=9.27.0.42 \
-  --build-arg CUDNN_CUDA_VERSION_MAJ_MIN=13.4 \
-  --build-arg NCCL_VERSION=2.31.2 \
-  --build-arg NCCL_CUDA_VERSION_MAJ_MIN=13.4 \
+  --build-arg CUDNN_VERSION=9.29.0.40 \
+  --build-arg CUDNN_CUDA_VERSION_MAJ_MIN=13.5 \
   --build-arg CUDA_IMAGE_FLAVOR=runtime \
   -t cuda/r/ver \
   -f cuda/latest.Dockerfile .
