@@ -69,7 +69,7 @@ docker build \
   --build-arg CUDA_VERSION=13.5.1 \
   --build-arg CUDA_IMAGE_SUBTAG=runtime-ubuntu26.04 \
   --build-arg R_VERSION=4.6.2 \
-  --build-arg PYTHON_VERSION=3.14.10 \
+  --build-arg PYTHON_VERSION=3.14.11 \
   -t cuda/r/ver \
   -f ver/latest.Dockerfile .
 ```
