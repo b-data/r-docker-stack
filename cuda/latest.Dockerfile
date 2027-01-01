@@ -153,7 +153,10 @@ RUN cpuBlasLib="$(update-alternatives --query \
     cuda-cudart-${CUDA_VERSION_MAJ_MIN_DASH} \
     cuda-cudart-dev-${CUDA_VERSION_MAJ_MIN_DASH} \
   ## Unminimise if the system has been minimised
-  && if [ ${CUDA_IMAGE_FLAVOR} = "devel" -a $(command -v unminimize) ]; then \
+  && if [ ${CUDA_IMAGE_FLAVOR} = "devel" ]; then \
+    if [ ! $(command -v unminimize) ]; then \
+      apt-get -y install --no-install-recommends unminimize; \
+    fi; \
     sed -i "s/apt-get upgrade/#apt-get upgrade/g" "$(which unminimize)"; \
     yes | unminimize; \
     sed -i "s/#apt-get upgrade/apt-get upgrade/g" "$(which unminimize)"; \
