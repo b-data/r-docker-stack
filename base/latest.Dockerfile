@@ -50,6 +50,7 @@ COPY --from=glfsi /usr/local /usr/local
 
 RUN dpkgArch="$(dpkg --print-architecture)" \
   && apt-get update \
+  ## Base packages
   && apt-get -y install --no-install-recommends \
     bash-completion \
     build-essential \
